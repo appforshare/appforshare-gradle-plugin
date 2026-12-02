@@ -59,6 +59,8 @@ public class AppForSharePlugin implements Plugin<Project> {
         t.getChannel().set(ext.getChannel());
         t.getGroups().set(ext.getGroups());
         t.getTesters().set(ext.getTesters());
+        t.getTags().set(ext.getTags());
+        t.getGitInfo().set(ext.getGitInfo());
         t.getFailOn().set(ext.getFailOn());
         t.getResultFile().set(project.getLayout().getBuildDirectory().file("appforshare/" + name + ".json"));
     }

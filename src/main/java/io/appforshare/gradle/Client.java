@@ -38,11 +38,17 @@ final class Client {
     }
 
     @SuppressWarnings("unchecked")
-    Map<String, Object> upload(Path file, String notes, String channel, List<String> groups, List<String> testers) throws IOException, InterruptedException {
+    Map<String, Object> upload(Path file, String notes, String channel, List<String> groups, List<String> testers, List<String> tags, Map<String, Object> source) throws IOException, InterruptedException {
         long size = file.toFile().length();
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("fileName", file.getFileName().toString());
         body.put("size", size);
+        // Commit, branch, git tag, CI run and build tags (Pro and Team keep them; other plans upload without).
+        if (!source.isEmpty() || !tags.isEmpty()) {
+            body.putAll(source);
+            if (!tags.isEmpty()) body.put("tags", tags);
+            body.put("sentBy", "gradle");
+        }
         if (notes != null && !notes.isBlank()) body.put("releaseNotes", notes.length() > 5000 ? notes.substring(0, 5000) : notes);
         if (channel != null && !channel.isBlank()) body.put("channel", channel);
         if (!groups.isEmpty()) body.put("groups", groups);

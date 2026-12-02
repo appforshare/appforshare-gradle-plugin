@@ -38,6 +38,12 @@ public abstract class AppForShareExtension {
     /** Tester emails to share the build with when it is ready (Team). */
     public abstract ListProperty<String> getTesters();
 
+    /** Build tags, up to 10 ("qa", "ring-pilot"); channels that follow a tag take the build (Pro and Team). */
+    public abstract ListProperty<String> getTags();
+
+    /** Send the commit, branch, git tag and CI run read from the CI variables (default true; Pro and Team keep them). */
+    public abstract Property<Boolean> getGitInfo();
+
     /** "blocked" or "review": fail the task on the store readiness check. The build stays uploaded. */
     public abstract Property<String> getFailOn();
 

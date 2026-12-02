@@ -10,7 +10,7 @@ Every variant gets two tasks that build it first:
 // app/build.gradle.kts
 plugins {
     id("com.android.application")
-    id("io.appforshare.upload") version "1.0.0"
+    id("io.appforshare.upload") version "1.1.0"
 }
 
 appforshare {

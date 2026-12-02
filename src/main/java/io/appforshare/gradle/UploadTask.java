@@ -67,6 +67,13 @@ public abstract class UploadTask extends DefaultTask {
     public abstract ListProperty<String> getTesters();
 
     @Input
+    public abstract ListProperty<String> getTags();
+
+    @Input
+    @Optional
+    public abstract Property<Boolean> getGitInfo();
+
+    @Input
     @Optional
     public abstract Property<String> getFailOn();
 
@@ -103,7 +110,8 @@ public abstract class UploadTask extends DefaultTask {
         Client client = new Client(token, getApiUrl().get(), msg -> getLogger().lifecycle(msg));
         Map<String, Object> status;
         try {
-            status = client.upload(file.toPath(), notes, getChannel().getOrNull(), getGroups().get(), getTesters().get());
+            Map<String, Object> source = getGitInfo().getOrElse(true) ? CiFacts.read(System::getenv) : Map.of();
+            status = client.upload(file.toPath(), notes, getChannel().getOrNull(), getGroups().get(), getTesters().get(), getTags().get(), source);
         } catch (Client.ApiError e) {
             throw new GradleException("AppForShare: " + e.getMessage(), e);
         }
